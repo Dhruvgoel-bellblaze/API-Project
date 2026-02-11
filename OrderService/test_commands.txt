@@ -1,0 +1,28 @@
+# API Testing Commands (Use in PowerShell or CMD)
+
+# 1. First, add a category in MySQL:
+# INSERT INTO category (name) VALUES ('Electronics');
+
+# 2. Create User
+curl -X POST http://127.0.0.1:5000/user -H "Content-Type: application/json" -d "{\"name\":\"John Doe\",\"email\":\"john@example.com\",\"phone\":\"1234567890\"}"
+
+# 3. Get All Users
+curl http://127.0.0.1:5000/users
+
+# 4. Get User by Email
+curl http://127.0.0.1:5000/user/john@example.com
+
+# 5. Create Order (replace user_id with actual ID from step 2)
+curl -X POST http://127.0.0.1:5000/order -H "Content-Type: application/json" -d "{\"user_id\":1,\"category_id\":1,\"amount\":999.99}"
+
+# 6. Initiate Payment (replace order_id with actual ID from step 5)
+curl -X POST http://127.0.0.1:5000/payment/initiate -H "Content-Type: application/json" -d "{\"order_id\":1,\"amount\":999.99}"
+
+# 7. Get Orders with User Details
+curl http://127.0.0.1:5000/orders
+
+# 8. Confirm Payment (replace payment_id with actual ID from step 6)
+curl -X PUT http://127.0.0.1:5000/payment/confirm/1
+
+# 9. Get Orders Again to See Updated Status
+curl http://127.0.0.1:5000/orders
